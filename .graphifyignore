@@ -1,0 +1,6 @@
+extract/
+build/
+reference/
+outils_externes/
+*.iso
+*.bin

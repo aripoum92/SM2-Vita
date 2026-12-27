@@ -1,0 +1,31 @@
+# Les contrôles du projet, à chaque envoi. Aucun ne demande un fichier du jeu, et aucun ne garde ni ne publie le programme obtenu.
+name: controles
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  depot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # tout l'historique, pour verifier_depot.py
+      - run: python3 tools/verifier_depot.py
+      - run: g++ -std=c++17 -O1 engine/core/*.cpp engine/tests/tests.cpp -o /tmp/tests_sm2 -lpthread && /tmp/tests_sm2
+  fabrication:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: s               # un dossier au nom court : le compilateur de Windows n'aime pas les longs chemins
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tests/test_outils.py
+        working-directory: s
+      - run: python construire.py --programme --francais
+        working-directory: s

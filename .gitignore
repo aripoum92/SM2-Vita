@@ -1,0 +1,36 @@
+# Aucun fichier du jeu, ni rien qui en dérive, dans le dépôt.
+*.iso
+*.ISO
+*.cdr
+*.img
+*.bin
+*.cue
+*.chd
+*.7z
+*.zip
+*.rar
+*.rom
+*.PAK
+*.pak
+*.IRX
+*.irx
+SLUS_*
+SLES_*
+extract/
+build/
+Jeu/
+pour_la_vita/
+*.vpk
+
+# Projets d'autres auteurs, étudiés à part ; leur code n'entre pas dans le dépôt.
+reference/
+
+outils_externes/
+graphify-out/
+__pycache__/
+*.pyc
+.DS_Store
+Retour/
+o/
+/tests_sm2
+*.psp2dmp

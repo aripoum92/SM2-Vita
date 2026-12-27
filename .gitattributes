@@ -1,0 +1,4 @@
+# Les mêmes fins de ligne partout ; Windows ne lit bien ses .bat qu'avec les siennes.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
