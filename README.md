@@ -8,7 +8,7 @@ les films en viennent, au moment de jouer.
 **Ici, il n'y a ni le jeu, ni programme prêt à installer.** Ce dépôt contient le code et un programme de fabrication. Tu apportes ton disque, tu
 lances une commande sur ton ordinateur (Mac, Windows ou Linux), et elle fabrique chez toi les fichiers à copier sur ta console.
 
-Projet d'amateurs, gratuit, sans lien avec Marvel, Activision, Treyarch ou Sony. Lis [MENTIONS.md](MENTIONS.md) avant de partager quoi que ce soit.
+Projet d'amateurs, gratuit, sans lien avec Marvel, Activision, Treyarch ou Sony. 
 
 ## En bref
 
