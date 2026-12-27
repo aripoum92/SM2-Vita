@@ -15,7 +15,7 @@ import wave
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from disque import Disque, ErreurDisque  # noqa: E402
+from disque import Disque, ErreurDisque, Lecteur  # noqa: E402
 
 REPERTOIRE, ENTREE, SON = 0x258, 0x28, 0x28
 SECTEUR = 0x800
@@ -43,15 +43,15 @@ def texte(b, p):
     return b[p:b.index(b"\0", p)].decode("latin1")
 
 
-class Paquet:
+class Paquet(Lecteur):
     """SOUNDS.PAK, dans l'image du disque ou comme simple fichier."""
 
     def __init__(self, chemin):
         self.f = open(chemin, "rb")
         self.debut = 0
         if b"WAVEBK11" not in self.f.read(0x20000):         # pas le paquet lui-même : c'est donc l'image du disque
-            d = Disque(chemin)
-            self.debut = d.trouver("SOUNDS.PAK")[1] * 2048
+            with Disque(chemin) as d:
+                self.debut = d.trouver("SOUNDS.PAK")[1] * 2048
             if d.pas != 2048:
                 raise ErreurDisque("il faut une image à secteurs de 2048 octets (.iso)")
         tete = self.lire(0, 0x20000)
@@ -210,11 +210,11 @@ def main(a):
         print(__doc__)
         return 2
     try:
-        p = Paquet(a[1])
-        if a[0] == "liste":
-            liste(p, a[2] if len(a) > 2 else "")
-        else:
-            actions[a[0]][0](p, *a[2:])
+        with Paquet(a[1]) as p:
+            if a[0] == "liste":
+                liste(p, a[2] if len(a) > 2 else "")
+            else:
+                actions[a[0]][0](p, *a[2:])
     except (ErreurDisque, OSError) as e:
         print("Erreur :", e)
         return 1

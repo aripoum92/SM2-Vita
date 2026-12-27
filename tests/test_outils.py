@@ -126,10 +126,10 @@ def paquet_de_sons():
         with contextlib.redirect_stdout(io.StringIO()):
             r = [sons.main(["preparer", str(source), str(reduit), l]) for l in ("XX", "FR")]
         verifier("langue absente refusée, paquet de sons réduit", r, [1, 0])
-        p = sons.Paquet(reduit)
-        verifier("sons gardés", [s["nom"] for b in p.banques for s in p.sons(b)], ["SM_A", "SM_B", "MX_SWING_X", "MX_AUTRE", "AUTRE_B", "NAHNT001", "SMJMP001A"])
-        s = next(p.sons("STREAMS_MUSIC"))
-        verifier("données intactes", (p.lire(s["position"], s["octets"]), s["canaux"], s["taux"]), (bytes([10]) * 8192, 2, 24000))
+        with sons.Paquet(reduit) as p:
+            verifier("sons gardés", [s["nom"] for b in p.banques for s in p.sons(b)], ["SM_A", "SM_B", "MX_SWING_X", "MX_AUTRE", "AUTRE_B", "NAHNT001", "SMJMP001A"])
+            s = next(p.sons("STREAMS_MUSIC"))
+            verifier("données intactes", (p.lire(s["position"], s["octets"]), s["canaux"], s["taux"]), (bytes([10]) * 8192, 2, 24000))
     pistes = sons.decoder(bytes([4, 0] + [0x11] * 14) * 128 + bytes([4, 0] + [0x22] * 14) * 128, 2)
     verifier("ADPCM stéréo", (len(pistes[0]), set(pistes[0]), set(pistes[1])), (3584, {256}, {512}))
 
@@ -257,15 +257,15 @@ def main():
         brut = b"".join(bytes(24) + iso[i:i + 2048] + bytes(280) for i in range(0, len(iso), 2048))
         (t / "a.bin").write_bytes(brut)
         for nom, pas in (("a.iso", 2048), ("a.bin", 2352)):
-            d = disque.Disque(t / nom)
-            f = d.fichiers()
-            verifier(nom + " pas", d.pas, pas)
-            verifier(nom + " complet", d.manquant, 0)
-            verifier(nom + " nombre de fichiers", len(f), 64)
-            verifier(nom + " racine sur plusieurs secteurs", "VIDE059.DAT" in [x[0] for x in f], True)
-            verifier(nom + " sous-dossier", d.lire("irx/padman.irx"), b"irx!!")
-            verifier(nom + " exécutable", d.executable(), "SLES_524.93")
-            verifier(nom + " gros fichier", hashlib.sha1(d.lire("AMALGA.PAK")).digest(), hashlib.sha1(gros).digest())
+            with disque.Disque(t / nom) as d:
+                f = d.fichiers()
+                verifier(nom + " pas", d.pas, pas)
+                verifier(nom + " complet", d.manquant, 0)
+                verifier(nom + " nombre de fichiers", len(f), 64)
+                verifier(nom + " racine sur plusieurs secteurs", "VIDE059.DAT" in [x[0] for x in f], True)
+                verifier(nom + " sous-dossier", d.lire("irx/padman.irx"), b"irx!!")
+                verifier(nom + " exécutable", d.executable(), "SLES_524.93")
+                verifier(nom + " gros fichier", hashlib.sha1(d.lire("AMALGA.PAK")).digest(), hashlib.sha1(gros).digest())
         verifier("numéro", disque.numero("SLUS_207.76"), "SLUS-20776")
 
         i = disque.infos_elf(elf())
@@ -274,14 +274,15 @@ def main():
         verifier("elf symboles", i["symboles"], 3)
 
         (t / "coupe.iso").write_bytes(iso[:len(iso) // 2])
-        d = disque.Disque(t / "coupe.iso")
-        verifier("image coupée détectée", d.manquant, len(iso) - len(iso) // 2)
-        refuse("fichier coupé", lambda: d.lire("AMALGA.PAK"), "incomplète")
+        with disque.Disque(t / "coupe.iso") as d:
+            verifier("image coupée détectée", d.manquant, len(iso) - len(iso) // 2)
+            refuse("fichier coupé", lambda: d.lire("AMALGA.PAK"), "incomplète")
         (t / "x.7z").write_bytes(b"7z\xbc\xaf\x27\x1c" + bytes(50000))
         refuse("archive 7z", lambda: disque.Disque(t / "x.7z"), "7z")
         (t / "vide.iso").write_bytes(bytes(100))
         refuse("fichier vide", lambda: disque.Disque(t / "vide.iso"), "ISO 9660")
-        refuse("fichier absent", lambda: disque.Disque(t / "a.iso").trouver("RIEN.DAT"), "RIEN.DAT")
+        with disque.Disque(t / "a.iso") as d:
+            refuse("fichier absent", lambda: d.trouver("RIEN.DAT"), "RIEN.DAT")
 
         muet = io.StringIO()
         with contextlib.redirect_stdout(muet):

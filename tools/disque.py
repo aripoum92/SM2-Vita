@@ -27,10 +27,30 @@ class ErreurDisque(Exception):
     pass
 
 
-class Disque:
+class Lecteur:
+    """Un fichier ouvert, à employer avec « with » : Windows refuse d'effacer ou de renommer ce qui l'est encore."""
+
+    def fermer(self):
+        self.f.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.fermer()
+
+
+class Disque(Lecteur):
     def __init__(self, chemin):
         self.chemin = Path(chemin)
         self.f = open(self.chemin, "rb")
+        try:
+            self._reconnaitre()
+        except BaseException:
+            self.fermer()
+            raise
+
+    def _reconnaitre(self):
         self.taille = self.chemin.stat().st_size
         debut = self.f.read(16)
         for signature, nom in AUTRES_FORMATS.items():
@@ -149,7 +169,11 @@ def milliers(n):
 
 
 def resume(chemin):
-    d = Disque(chemin)
+    with Disque(chemin) as d:
+        _resume(d)
+
+
+def _resume(d):
     if d.manquant:
         print(f"IMAGE INCOMPLÈTE : il manque {d.manquant / 1e6:.0f} Mo sur {d.secteurs * d.pas / 1e6:.0f}.")
     exe = d.executable()
@@ -171,16 +195,16 @@ def resume(chemin):
 
 
 def extraire(chemin, nom, dossier):
-    d = Disque(chemin)
-    complet, s, t = d.trouver(nom)
-    cible = Path(dossier) / Path(complet).name
-    if cible.exists():
-        raise ErreurDisque(f"{cible} existe déjà")
-    cible.parent.mkdir(parents=True, exist_ok=True)
-    with open(cible, "wb") as f:
-        for m in d.morceaux(s, t):
-            f.write(m)
-    print(f"{cible} : {t} octets")
+    with Disque(chemin) as d:
+        complet, s, t = d.trouver(nom)
+        cible = Path(dossier) / Path(complet).name
+        if cible.exists():
+            raise ErreurDisque(f"{cible} existe déjà")
+        cible.parent.mkdir(parents=True, exist_ok=True)
+        with open(cible, "wb") as f:
+            for m in d.morceaux(s, t):
+                f.write(m)
+        print(f"{cible} : {t} octets")
 
 
 def main(args):

@@ -22,21 +22,21 @@ import wave
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from disque import Disque, ErreurDisque  # noqa: E402
+from disque import Disque, ErreurDisque, Lecteur  # noqa: E402
 import sons  # noqa: E402
 
 REPERTOIRE, ENTREE, GENRE_FILM, CADENCE = 0x258, 0x28, 0x1A, 25
 LARGEUR, HAUTEUR = 960, 544
 
 
-class Films:
+class Films(Lecteur):
     def __init__(self, chemin):
         self.f, self.debut, self.table = open(chemin, "rb"), 0, []
         tete = self.f.read(0x800)
         self.image = tete[REPERTOIRE + 0x1F:REPERTOIRE + 0x20] != bytes([GENRE_FILM])
         if self.image:                                      # pas le paquet lui-même : c'est donc l'image du disque
-            d = Disque(chemin)
-            self.debut = d.trouver("MOVIESP.PAK")[1] * 2048
+            with Disque(chemin) as d:
+                self.debut = d.trouver("MOVIESP.PAK")[1] * 2048
             if d.pas != 2048:
                 raise ErreurDisque("il faut une image à secteurs de 2048 octets (.iso)")
             tete = self.lire(0, 0x800)

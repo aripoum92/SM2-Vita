@@ -15,6 +15,9 @@ import struct
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+from disque import Lecteur  # noqa: E402
+
 ENTETE, CODE = 0x800, 0x68
 T_SCRIPT = 0x0C
 NOMS = {0: "add", 1: "et", 2: "si_faux", 3: "saut", 4: "native", 5: "appel", 6: "fil", 7: "fil_de", 8: "moins_un", 9: "div", 10: "double",
@@ -37,7 +40,7 @@ def u32(b, p):
     return struct.unpack_from("<I", b, p)[0]
 
 
-class Archive:
+class Archive(Lecteur):
     def __init__(self, chemin):
         self.f = open(chemin, "rb")
         tete = self.f.read(0x30)

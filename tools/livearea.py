@@ -89,7 +89,8 @@ def habiller(vpk, images):
 
 def depuis_le_disque(paquet, vpk):
     """Lit les images d'accueil dans AMALGA.PAK et les range dans ce vpk."""
-    fond = charger(scripts.Archive(paquet), PAQUET, FOND)
+    with scripts.Archive(paquet) as a:
+        fond = charger(a, PAQUET, FOND)
     habiller(vpk, {n: png(remplir(fond, *t, part)) for n, (t, part) in TAILLES.items()})
 
 
