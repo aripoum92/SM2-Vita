@@ -208,8 +208,12 @@ ordre et leur déroulement.
 Les propositions sont bienvenues, à trois conditions : aucun fichier ni extrait du jeu et aucun programme tout fait, aucun code décompilé ou venu d'un projet sans licence, et
 les contrôles ci-dessus qui passent. Une valeur ou une règle du jeu se note dans `notes/registre.md` avec sa provenance.
 
+## Contributeurs
+
+- [aripoum92](https://github.com/aripoum92) : le projet, la direction, les essais sur la console
+- [Claude Code](https://claude.com/claude-code) (Anthropic) : une grande partie du code, des outils et de la documentation
+
 ## Licence et remerciements
 
 Code et textes du projet : [MIT](LICENSE). Bibliothèques, marques et limites : [MENTIONS.md](MENTIONS.md).
 Merci à Rinnegatamante (vitaGL, vitaShaRK, math-neon), bythos14, yifanlu et à l'équipe de VitaSDK, sans qui rien de tout cela ne tournerait.
-Une grande partie du code a été écrite avec l'aide de Claude, d'Anthropic.

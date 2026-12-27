@@ -88,6 +88,11 @@ of this repository.
 
 The menus we added are in French; the game's own texts follow the language you build with.
 
+## Contributors
+
+- [aripoum92](https://github.com/aripoum92): the project, its direction, testing on the console
+- [Claude Code](https://claude.com/claude-code) (Anthropic): much of the code, tools and documentation
+
 ## More
 
 The [French README](README.md) has more details, the checks to run before contributing and a troubleshooting list.
