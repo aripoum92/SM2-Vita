@@ -160,9 +160,9 @@ def trouver_image(donnee):
         if reponse:
             return trouver_image(reponse)
     raise Arret(t("Il faut l'image de ton disque PS2 : fais-en un fichier .iso avec le lecteur DVD de l'ordinateur et pose-le dans le dossier Jeu/.\n"
-                  "Le README explique comment, pour chaque système.",
+                  "Le fichier README.fr.md explique comment, pour chaque système.",
                   "The image of your PS2 disc is needed: make an .iso with the computer's DVD drive and put it in the Jeu/ folder.\n"
-                  "README.en.md explains how, for each system."))
+                  "README.md explains how, for each system."))
 
 
 def ouvrir_disque(image):
@@ -671,7 +671,7 @@ def main(mots):
         print("Python 3.8 ou plus / Python 3.8 or later")
         return 1
     if "--english" in mots and ("--help" in mots or "-h" in mots):
-        print("Builds SM2 Vita from YOUR Spider-Man 2 (PS2) disc. See README.en.md for every option.")
+        print("Builds SM2 Vita from YOUR Spider-Man 2 (PS2) disc. See README.md for the options.")
     if "-h" in mots or "--help" in mots or "--aide" in mots:
         print(__doc__.strip())
         return 0

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" role="img" aria-label="SM2 Vita">
+  <title>SM2 Vita</title>
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2350"/><stop offset=".55" stop-color="#7a3f7d"/><stop offset="1" stop-color="#f5a25d"/>
+    </linearGradient>
+    <linearGradient id="coque" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f3542"/><stop offset="1" stop-color="#171a22"/>
+    </linearGradient>
+    <clipPath id="ecran"><rect x="78" y="30" width="244" height="128" rx="6"/></clipPath>
+  </defs>
+  <rect x="10" y="14" width="380" height="160" rx="58" fill="url(#coque)" stroke="#5b6478" stroke-width="3"/>
+  <g clip-path="url(#ecran)">
+    <rect x="78" y="30" width="244" height="128" fill="url(#ciel)"/>
+    <circle cx="262" cy="112" r="20" fill="#ffe0a3"/>
+    <path d="M78 158V115H95V121H113V118H126V121H143V111H163V119H175V98H193V109H206V97H219V117H231V121H246V99H267V110H279V116H291V98H307V117H321V105H322V158Z" fill="#4a2f63"/>
+    <path d="M78 158V118H102V139H128V126H145V124H170V133H189V127H206V142H233V143H258V138H283V123H306V131H322V158Z" fill="#1b1d3a"/>
+    <g fill="#ffd27a"><rect x="88" y="146" width="3" height="4"/><rect x="98" y="150" width="3" height="4"/><rect x="117" y="138" width="3" height="4"/><rect x="126" y="146" width="3" height="4"/><rect x="150" y="144" width="3" height="4"/><rect x="171" y="150" width="3" height="4"/><rect x="196" y="146" width="3" height="4"/><rect x="214" y="140" width="3" height="4"/><rect x="233" y="148" width="3" height="4"/><rect x="252" y="142" width="3" height="4"/><rect x="271" y="149" width="3" height="4"/><rect x="290" y="143" width="3" height="4"/><rect x="306" y="148" width="3" height="4"/></g>
+    <path d="M104 62C128 128 196 132 232 74" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <path d="M178 30L232 74" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="232" cy="74" r="7" fill="#35d0ba" stroke="#ffffff" stroke-width="2.5"/>
+  </g>
+  <rect x="78" y="30" width="244" height="128" rx="6" fill="none" stroke="#0c0e14" stroke-width="3"/>
+  <g fill="#5b6478">
+    <path d="M40 60h10v10h10v10H50v10H40V80H30V70h10z"/>
+    <circle cx="355" cy="62" r="6"/><circle cx="355" cy="88" r="6"/><circle cx="342" cy="75" r="6"/><circle cx="368" cy="75" r="6"/>
+  </g>
+  <g fill="#232833" stroke="#5b6478" stroke-width="3">
+    <circle cx="50" cy="120" r="13"/><circle cx="350" cy="120" r="13"/>
+  </g>
+</svg>

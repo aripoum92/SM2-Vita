@@ -1,219 +1,215 @@
-# SM2 Vita
+<div align="center">
+  <img src="docs/logo.svg" alt="SM2 Vita logo" width="260">
 
-Jouer à **ton propre disque PS2** de *Spider-Man 2* (Treyarch, 2004) sur **PS Vita**. — [English](README.en.md)
+  # SM2 Vita
 
-SM2 Vita est un moteur écrit pour ce projet, en C++17. Il lit les fichiers de ton disque : la ville, les personnages, les missions, les sons et
-les films en viennent, au moment de jouer.
+  **Play Spider-Man 2 (PS2, 2004) on your PS Vita, with your own copy of the game.**
 
-**Ici, il n'y a ni le jeu, ni programme prêt à installer.** Ce dépôt contient le code et un programme de fabrication. Tu apportes ton disque, tu
-lances une commande sur ton ordinateur (Mac, Windows ou Linux), et elle fabrique chez toi les fichiers à copier sur ta console.
+  English · [Français](README.fr.md)
+</div>
 
-Projet d'amateurs, gratuit, sans lien avec Marvel, Activision, Treyarch ou Sony. 
+Hi! The goal of this project is simple: play Spider-Man 2, the PS2 version, on the PS Vita, with a game as close as possible to the original and
+as smooth as possible. I own the DVD and I wanted to play it on my Vita OLED, so that's how it started.
 
-## En bref
+It's not an emulator. It's a new engine, made for this project, that reads the city, the characters, the missions, the sounds and the movies
+directly from the files of your disc.
 
-```
-ton disque PS2  ──▶  Jeu/disque.iso  ──▶  construire  ──▶  pour_la_vita/  ──▶  ta PS Vita
-```
+> **To be very clear: the game is not in here, and there is no vpk either.**
+> You come with your own copy of the game, you launch the program, and it does all the rest on your computer (Mac, Windows or Linux).
 
-1. [Prépare la console et l'ordinateur](#1-ce-quil-faut)
-2. [Copie ton disque dans `Jeu/`](#2-copier-ton-disque)
-3. [Lance la fabrication](#3-lancer-la-fabrication)
-4. [Copie deux éléments sur la Vita](#4-copier-sur-la-vita)
+## How it works
 
-## 1. Ce qu'il faut
+1. [Get your Vita and your computer ready](#1-what-you-need)
+2. [Copy your disc to your computer](#2-copy-your-disc)
+3. [Launch the program](#3-launch-the-program)
+4. [Copy the result to your Vita](#4-copy-everything-to-your-vita)
 
-| | |
-|---|---|
-| **Le jeu** | ton disque PS2 de Spider-Man 2. Seule la version **SLES-52372** (Europe, PAL) a été essayée ; le numéro est sur la tranche du boîtier |
-| **La console** | une PS Vita avec HENkaku ou h-encore, [VitaShell](https://github.com/TheOfficialFloW/VitaShell), et `libshacccg.suprx`, que [ShaRKBR33D](https://github.com/Rinnegatamante/ShaRKBR33D) installe. 1,5 Go libres |
-| **L'ordinateur** | un lecteur de DVD, une connexion à Internet pour la première fois, 4 Go libres en plus de l'image du disque |
-| **Python 3.8 ou plus** | Mac : `xcode-select --install` · Windows : `winget install Python.Python.3.12` · Linux : déjà là le plus souvent |
-| **ffmpeg** (pour les films) | Mac : `brew install ffmpeg` · Windows : `winget install Gyan.FFmpeg` · Linux : `sudo apt install ffmpeg` |
+The first time takes 15 to 40 minutes, and most of it is just waiting.
 
-Sans ffmpeg, tout le reste se fait et le jeu se joue sans ses films. Le compilateur et les bibliothèques n'ont pas à être installés : la
-fabrication les télécharge, les contrôle et les garde dans le dossier `build/`, sans toucher au reste de l'ordinateur.
+## 1. What you need
 
-Prends ensuite ce dépôt : bouton vert « Code », « Download ZIP », puis décompresse ; ou `git clone`.
-Sous Windows, mets-le dans un dossier au nom court, sans accent ni espace, comme `C:\sm2vita`.
+**The game**
+- Your PS2 disc of Spider-Man 2. I only tested the European version, **SLES-52372** (the number is on the spine of the box). With another one I
+  can't promise anything.
 
-## 2. Copier ton disque
+**On the Vita**
+- HENkaku or h-encore
+- [VitaShell](https://github.com/TheOfficialFloW/VitaShell)
+- `libshacccg.suprx`, which [ShaRKBR33D](https://github.com/Rinnegatamante/ShaRKBR33D) installs for you
+- 1.5 GB of free space
 
-Il faut une image complète du DVD (3 à 4 Go), rangée dans le dossier `Jeu/` du projet. Le nom du fichier n'a pas d'importance.
+**On the computer**
+- A DVD drive
+- An Internet connection (the first time only)
+- 4 GB of free space, on top of the copy of your disc
+- Python and ffmpeg:
 
-**Mac.** Mets le disque, ouvre *Utilitaire de disque*, choisis le disque dans la colonne de gauche, puis Fichier → Nouvelle image → Image de
-« … ». Format : **Master CD/DVD**. Range le fichier `.cdr` obtenu dans `Jeu/`.
+| | Python 3.8 or later | ffmpeg (only for the movies) |
+|---|---|---|
+| **Mac** | `xcode-select --install` | `brew install ffmpeg` |
+| **Windows** | `winget install Python.Python.3.12` | `winget install Gyan.FFmpeg` |
+| **Linux** | usually already there | `sudo apt install ffmpeg` |
 
-**Windows.** Avec [ImgBurn](https://www.imgburn.com) : *Create image file from disc*, destination `Jeu\disque.iso`.
+Without ffmpeg you can still play, you just won't have the movies.
 
-**Linux.** Disque inséré :
+**And of course, this project:** green **Code** button at the top of the page, then **Download ZIP**, and unzip it. On Windows, put it in a folder
+with a short name and no spaces, like `C:\sm2vita`.
+
+## 2. Copy your disc
+
+You need a full copy of the DVD in one file (3 to 4 GB). In the project folder, create a folder named `Jeu` and put the file in it. The name of
+the file doesn't matter.
+
+**Mac:** open Disk Utility, click on the disc on the left, then File → New Image. Choose the **DVD/CD Master** format. You get a `.cdr` file.
+
+**Windows:** with [ImgBurn](https://www.imgburn.com), choose *Create image file from disc*. You get an `.iso` file.
+
+**Linux:** from the project folder:
 
 ```sh
-mkdir -p Jeu && dd if=/dev/sr0 of=Jeu/disque.iso bs=2M status=progress
+mkdir -p Jeu && dd if=/dev/sr0 of=Jeu/disc.iso bs=2M status=progress
 ```
 
-## 3. Lancer la fabrication
+## 3. Launch the program
 
-| Système | Le plus simple | Ou dans un terminal, depuis le dossier du projet |
+| | The easy way | In a terminal, from the project folder |
 |---|---|---|
-| **Mac** | double-clic sur `construire.command` ; s'il est refusé : clic droit, Ouvrir | `python3 construire.py` |
-| **Windows** | double-clic sur `construire.bat` | `py construire.py` |
+| **Mac** | double-click `construire.command` | `python3 construire.py` |
+| **Windows** | double-click `construire.bat` | `py construire.py` |
 | **Linux** | | `python3 construire.py` |
 
-Ce qui se passe, sans rien d'autre à faire :
+If your Mac refuses the double-click, use the terminal command, it does exactly the same thing.
 
-| Étape | Résultat | La première fois |
-|---|---|---|
-| Ton disque | version contrôlée, `AMALGA.PAK` (236 Mo) | moins d'une minute |
-| Sons, voix, musiques | `SONS.PAK` (930 Mo) | quelques minutes |
-| Films | huit films convertis pour la Vita (160 Mo) | cinq à vingt minutes |
-| Compilateur | VitaSDK, version précise, 100 Mo téléchargés | selon la connexion |
-| Bibliothèques | cinq, prises à leurs auteurs et compilées sur place | deux à cinq minutes |
-| Programme | `sm2vita.vpk`, avec les images de ton disque pour l'écran d'accueil | deux à cinq minutes |
+Then you let it run. It checks your disc, prepares the sounds and the movies, downloads what it needs and builds the game for the Vita. If
+something is missing, it tells you what and how to get it. You can stop and launch it again whenever you want, it doesn't redo what is already done.
 
-Tu peux arrêter et relancer : ce qui est fini n'est pas refait. S'il manque quelque chose, le message dit quoi et comment l'obtenir.
+The names are in French because the project was made in French, so here is what they mean: `construire` = build, `Jeu` = game, `pour_la_vita` = for the Vita.
 
-<details><summary>Options</summary>
+<details>
+<summary><b>Options</b> (choose the language, skip the movies...)</summary>
 
-| Option | Effet |
+Add them at the end of the terminal command, for example `python3 construire.py --langue EN`.
+
+| Option | What it does |
 |---|---|
-| `construire.py CHEMIN/disque.iso` | prendre une image rangée ailleurs que dans `Jeu/` |
-| `--verifier` | dire ce qui est prêt et ce qui manque, sans rien faire |
-| `--langue EN` | textes du jeu en FR, EN, DE, ES ou IT ; sinon, la langue de l'ordinateur |
-| `--voix DE` | voix, parmi celles du disque ; sinon, celles de la langue des textes |
-| `--sans-films`, `--sans-sons` | laisser de côté les films, ou tous les sons |
-| `--accueil-neutre` | garder l'écran d'accueil neutre |
-| `--programme` | seulement le programme, sans disque |
-| `--donnees` | seulement les fichiers du disque, sans compiler |
-| `--refaire` | recommencer les fichiers du disque |
+| `--langue EN` | language of the game texts: EN, FR, DE, ES or IT. Without it, the one of your computer |
+| `--voix DE` | language of the voices, if it is on your disc |
+| `--verifier` | only tells you what is ready and what is missing |
+| `--sans-films` | no movies |
+| `--sans-sons` | no sound at all |
+| `--refaire` | does the disc files again from the start |
+| `--english` | messages of the program in English |
+| `PATH/disc.iso` | uses a disc copy that is not in `Jeu` |
 
-Les textes que nous avons ajoutés (menus du portage, aide des touches) sont en français, quelle que soit la langue choisie.
+The menus I added are only in French for now, whatever language you choose.
 
 </details>
 
-## 4. Copier sur la Vita
+## 4. Copy everything to your Vita
 
-Tout est dans `pour_la_vita/` :
+When it's done, everything is in the `pour_la_vita` folder:
 
-1. Relie la Vita : dans VitaShell, **Select** ouvre une connexion USB ou FTP.
-2. Copie le **dossier `sm2vita`** dans `ux0:data/`. Le fichier doit se trouver exactement ici : `ux0:data/sm2vita/AMALGA.PAK`.
-3. Copie **`sm2vita.vpk`** où tu veux sur la console, puis ouvre-le avec VitaShell pour l'installer.
-4. Lance « SM2 Vita ». Le premier démarrage repère les quartiers : il est plus long que les suivants.
+1. Connect your Vita: in VitaShell, press **Select** to open the USB or FTP connection.
+2. Copy the **`sm2vita` folder** into `ux0:data/`. Check that you have `ux0:data/sm2vita/AMALGA.PAK`, exactly there.
+3. Copy **`sm2vita.vpk`** wherever you want on the Vita, then open it with VitaShell to install it.
+4. Launch **SM2 Vita**. The first start is longer than the next ones, that's normal.
 
-**Ces fichiers viennent de ton disque. Ils sont pour toi : ne les publie pas, ne les envoie à personne.** Le `vpk` porte lui aussi des images du
-disque. Quelqu'un d'autre veut y jouer ? Donne-lui l'adresse de ce dépôt.
+**These files come from your disc, so keep them for yourself**, the vpk too. If a friend wants to play, send them the link of this page and they
+can do the same thing with their own disc.
 
-### Mettre à jour
+**To update:** download the project again, copy your `Jeu`, `build` and `pour_la_vita` folders into it, launch the program and install the new vpk
+over the old one. Your saves stay on the Vita.
 
-Reprends le dépôt (ou `git pull`), relance la fabrication, installe le nouveau `vpk` par-dessus. Les parties enregistrées restent. Les fichiers du
-disque ne sont à recopier que si la fabrication les a refaits.
+## Controls
 
-## Où en est le portage
-
-| Partie | État |
+| Button | What it does |
 |---|---|
-| Ville, balancement, murs, combat, armes, missions d'histoire, volontariat, pizzas, courses, arènes, arcade, magasins, repaires, costumes, sauvegardes, films, voix, musique | faits |
-| Les missions de l'histoire, de la première à la fin | jouées jusqu'au bout par un héros automatique sur PC ; pas encore toutes finies à la main sur la console |
-| Fluidité | autour de 50 images par seconde mesurées sur Vita à la version 00.26, allégé depuis |
-| Combats | points de vie, dégâts de chaque coup, armes et consignes des groupes d'adversaires sont lus sur ton disque. Les chances de toucher, les salves et les décisions des grands adversaires restent les nôtres |
-| Effets | brume, flammes, fumée, éclairs, éclats des coups, sorts et gerbes d'eau : les 145 systèmes de particules du disque, avec moins de grains que sur PS2 quand ils couvriraient trop l'écran |
-| Fabrication (`construire.py`) | faite de bout en bout sous Linux (x86-64 et ARM) et sous Wine ; pas encore sur un vrai Mac ni un vrai Windows |
-| New Nintendo 2DS XL | pas commencé |
+| Left stick / right stick | move / look around |
+| Cross | jump (hold it to jump higher) |
+| R | swing on a web |
+| L | sprint, and more speed at the end of a swing |
+| Circle, held while going towards a wall | stick to the wall. Let go of the stick and press Circle to drop, Cross to jump off |
+| Square | hit. Also talk, start a race or buy something when you are next to it |
+| Circle | dodge |
+| Triangle | web an enemy. Hold it, then push the left stick to throw them |
+| Up | spider reflexes, as long as the blue gauge is not empty |
+| Down | list of what you have to do in the chapter |
+| Select | zoom on the mini-map |
+| Start | pause: map, options, costumes, saves... Also skips a scene or a movie |
+| Rear touch pad, double tap on the left | show or hide the button help |
+| Rear touch pad, double tap on the right | show or hide the frame rate |
 
-## Commandes
+There are two ways to swing, and you choose in the options. **Easy:** hold R, then let go or jump. **Normal:** press R to shoot the web, Cross to
+let go.
 
-| Commande | Effet |
+## Where the project is at
+
+**What is there:** the whole city, web swinging, climbing, fights, the story missions, helping people, pizzas, races, arenas, arcade, shops,
+hideouts, costumes, saves, movies, voices and music.
+
+**What is not finished or not fully tested:**
+- The story goes from the first mission to the last one with an automatic player on a computer, but not every mission has been finished by hand on
+  the Vita yet. If you get stuck somewhere, tell me.
+- In fights, the health and the damage come from your disc, but part of the enemies' behaviour is our own.
+- The last time I measured, my Vita was around 50 frames per second. It has been made lighter since, but it can still drop in some places.
+- The full process with a real disc has only been done on Linux. The build itself also works on Windows. If you try on Mac or Windows, tell me how
+  it went.
+
+## A problem?
+
+| What happens | What to do |
 |---|---|
-| Manche gauche, manche droit | bouger, regarder |
-| Croix | sauter ; garder appuyé pour charger le saut |
-| R | toile. Balancement facile : tenir, puis lâcher ou sauter. Normal : une pression lance le fil, Croix le lâche |
-| L | sprint, et plus d'élan au bout de la toile |
-| Rond maintenu en allant vers un mur | s'y coller ; Rond de nouveau, manche au repos, pour lâcher ; Croix pour en sauter |
-| Carré, Rond, Triangle | frapper, esquiver, tirer la toile sur un adversaire |
-| Triangle maintenu sur un adversaire englué, puis manche gauche | le lancer dans cette direction |
-| Carré près de quelqu'un, d'un marqueur, d'un comptoir | parler, lire l'astuce, commencer la course, acheter |
-| Flèche haut | réflexes d'araignée, tant que la jauge bleue n'est pas vide |
-| Flèche bas | liste des tâches du chapitre |
-| Select | zoom de la mini-carte |
-| Start | pause : carte, objectifs, options, costumes, sauvegarde, réessayer ; passe aussi une scène ou un film |
-| Pavé arrière, double appui à gauche | cacher ou montrer l'aide des touches |
-| Pavé arrière, double appui à droite | cacher ou montrer les images par seconde |
+| The game closes or stays black at the start | check that `ux0:data/sm2vita/AMALGA.PAK` is in the right place and that `libshacccg.suprx` is installed |
+| No voices and no music | `SONS.PAK` is missing in `ux0:data/sm2vita/` |
+| No movies | the `films` folder is missing in `ux0:data/sm2vita/`, or ffmpeg was not installed |
+| The program stops on the computer | launch it again, it starts from where it was. `--verifier` tells you what is missing |
+| The game crashes | copy `ux0:data/sm2vita/journal.txt` before launching again, because it is erased at each start |
 
-Six parties au plus, chacune dans son emplacement, enregistrées toutes seules.
+If it still doesn't work, open an **issue** with your system, the version, where you were in the game and the last lines of `journal.txt`. But
+never post a file of the game, a vpk or a crash dump (`.psp2dmp`), because they contain parts of the game.
 
-### À faire dans la ville
+## For developers
 
-| Lieu ou icône | Ce qui s'y passe |
-|---|---|
-| Passant sous une icône verte | il demande de l'aide : blessé à porter à l'hôpital, ouvrier suspendu, voiture volée, embuscade, bateau qui coule… |
-| Icône rouge au bord de l'écran | un délit de rue tout proche |
-| Pizzeria (chapitre 2) | livraisons contre la montre, en Peter Parker |
-| Marqueur bleu | une course ; le symbole bleu montre l'étape suivante |
-| Portes des magasins, conduit du Bugle | elles s'ouvrent à l'approche ; au Bugle, on devient Peter Parker |
-| Salle d'arcade, arène, repaires | jeux d'adresse, combats contre la montre et contre des chefs, bandes à déloger |
+<details>
+<summary><b>Build, tests and folders</b></summary>
 
-## Pour qui veut modifier le code
-
-`python3 construire.py --programme` ne demande pas de disque et ne recompile que ce qui a changé. Avec un [VitaSDK](https://vitasdk.org) déjà
-installé (`vitaGL`, `vitaShaRK`, `SceShaccCgExt`, `mathneon`, `taihen`) et CMake, ceci fait la même chose :
+To build the program only, without a disc:
 
 ```sh
-cmake -S engine/plateformes/vita -B build/vita && cmake --build build/vita
+python3 construire.py --programme
 ```
 
-Les réglages du programme sont à un seul endroit, `engine/plateformes/vita/CMakeLists.txt` : `construire.py` les y lit. Si `vita-elf-create` dit
-« segment 1 overlaps », la fin du code tombe juste avant une limite de 64 Ko : changer un peu la taille du programme suffit.
-
-### Vérifier
-
-Aucun de ces contrôles ne demande un fichier du jeu.
+The tests don't need any file of the game:
 
 ```sh
-python3 tests/test_outils.py                                                         # attendu : 57 vérifications, 0 erreur
+python3 tests/test_outils.py                    # expected: 57 vérifications, 0 erreur
 g++ -std=c++17 -O1 engine/core/*.cpp engine/tests/tests.cpp -o tests_sm2 -lpthread
-./tests_sm2                                                                          # attendu : 357 vérifications, 0 erreur
-python3 tools/verifier_depot.py                                                      # attendu : rien du jeu, publiable
+./tests_sm2                                     # expected: 357 vérifications, 0 erreur
+python3 tools/verifier_depot.py                 # checks that nothing from the game is in the repository
 ```
 
-Avec ton disque et OSMesa, sous Linux, `engine/tests/essai_vita.sh AMALGA.PAK DOSSIER` compile le programme de la console contre une fausse Vita
-et le joue sans console ; `engine/app/` contient de petits programmes de mesure.
-
-### Le dépôt
-
-| Dossier | Contenu |
+| Folder | What is inside |
 |---|---|
-| `engine/core/` | le moteur : archive, textures, modèles, ville, animations, collisions, joueur, combat, machine à scripts, sons |
-| `engine/plateformes/` | affichage OpenGL commun, programme de la Vita |
-| `engine/tests/`, `tests/` | tests sur des données fabriquées, fausse Vita |
-| `construire.py`, `.bat`, `.command` | la fabrication, de ton disque aux fichiers de la console |
-| `tools/` | lecture du disque, conversion des sons et des films, contrôle avant publication ; chaque outil s'emploie aussi seul |
-| `notes/registre.md` | ce qui est établi sur le jeu, avec sa provenance et son degré de certitude |
-| `notes/publier.md` | mettre ce dépôt en ligne, pas à pas |
-| `Jeu/`, `extract/`, `build/`, `pour_la_vita/` | ton disque et ce qui en vient : ignorés par git, à ne jamais ajouter |
+| `engine/core/` | the engine: city, characters, collisions, fights, script machine, sounds |
+| `engine/plateformes/` | display and the Vita program |
+| `tools/` | reading the disc, converting sounds and movies |
+| `tests/`, `engine/tests/` | tests, with data made for them |
+| `notes/registre.md` | everything we found about the game and how sure we are (in French) |
+| `Jeu/`, `extract/`, `build/`, `pour_la_vita/` | your disc and what comes from it: ignored by git, never add them |
 
-Les missions ne sont pas réécrites : le moteur exécute les scripts du disque, dans une machine refaite pour ce projet. C'est ce qui garde leur
-ordre et leur déroulement.
+The missions are not rewritten: the engine runs the scripts of your disc, and that's what keeps the original order.
 
-## Un souci ?
+Contributions are welcome. I only ask for three things: nothing from the game and no vpk, no decompiled code or code from a project without a
+licence, and tests that pass.
 
-- **Le jeu ne démarre pas, ou s'arrête** : regarde la fin de `ux0:data/sm2vita/journal.txt`. Il est effacé à chaque lancement ; copie-le d'abord.
-- **Écran noir ou fermeture dès le début** : `ux0:data/sm2vita/AMALGA.PAK` n'est pas à sa place, ou `libshacccg.suprx` manque.
-- **Ni voix ni musique** : `SONS.PAK` manque dans `ux0:data/sm2vita/`.
-- **La fabrication s'arrête** : relance-la, elle reprend où elle en était ; `--verifier` dit ce qui manque.
-- **Écran noir au premier film** : les films sont facultatifs ; sans eux, le jeu passe à la suite.
-- **Un ticket utile** contient ton système, la version, le lieu, la mission, les dernières lignes du journal. Jamais de fichier du jeu, de `vpk` ni de vidage de mémoire.
+</details>
 
-## Contribuer
+## Who made this
 
-Les propositions sont bienvenues, à trois conditions : aucun fichier ni extrait du jeu et aucun programme tout fait, aucun code décompilé ou venu d'un projet sans licence, et
-les contrôles ci-dessus qui passent. Une valeur ou une règle du jeu se note dans `notes/registre.md` avec sa provenance.
+- [aripoum92](https://github.com/aripoum92): the idea, the direction and the tests on the console
+- [Claude Code](https://claude.com/claude-code) (Anthropic): a large part of the code, the tools and the documentation
 
-## Contributeurs
+A big thank you to Rinnegatamante (vitaGL, vitaShaRK, math-neon), bythos14, yifanlu and the VitaSDK team. Without them, none of this would run.
 
-- [aripoum92](https://github.com/aripoum92) : le projet, la direction, les essais sur la console
-- [Claude Code](https://claude.com/claude-code) (Anthropic) : une grande partie du code, des outils et de la documentation
-
-## Licence et remerciements
-
-Code et textes du projet : [MIT](LICENSE). Bibliothèques, marques et limites : [MENTIONS.md](MENTIONS.md).
-Merci à Rinnegatamante (vitaGL, vitaShaRK, math-neon), bythos14, yifanlu et à l'équipe de VitaSDK, sans qui rien de tout cela ne tournerait.
+This is a free fan project, with no link to Marvel, Sony, Activision or Treyarch. The code is under the [MIT licence](LICENSE), and the legal details
+are in [MENTIONS.md](MENTIONS.md) (in French).
